@@ -3,8 +3,6 @@
 ##libraries/modules for assignment
 from fileinput import filename
 
-from fileinput import filename
-
 import numpy as np
 import matplotlib.pyplot as plt
 
