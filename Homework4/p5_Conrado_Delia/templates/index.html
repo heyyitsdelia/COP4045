@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Comment Board</title>
+    <style>
+        :root { color-scheme: light; }
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f3f5f7;
+            color: #1f2933;
+        }
+        main {
+            width: min(960px, calc(100% - 32px));
+            margin: 32px auto;
+        }
+        .panel {
+            background: white;
+            border: 1px solid #d8dee4;
+            border-radius: 8px;
+            padding: 20px;
+        }
+        form {
+            display: grid;
+            gap: 12px;
+        }
+        label {
+            font-weight: 700;
+        }
+        input, textarea {
+            box-sizing: border-box;
+            width: 100%;
+            border: 1px solid #aeb7c2;
+            border-radius: 6px;
+            padding: 10px;
+            font: inherit;
+        }
+        textarea {
+            min-height: 96px;
+            resize: vertical;
+        }
+        button {
+            justify-self: start;
+            border: 0;
+            border-radius: 6px;
+            background: #1769aa;
+            color: white;
+            padding: 10px 16px;
+            cursor: pointer;
+            font: inherit;
+        }
+        .error {
+            color: #a12626;
+            font-weight: 700;
+        }
+        .search-panel {
+            margin-top: 24px;
+        }
+        .search-grid {
+            grid-template-columns: 1fr 2fr auto;
+            align-items: end;
+        }
+        .search-grid button {
+            height: 42px;
+        }
+        table {
+            width: 100%;
+            margin-top: 24px;
+            border-collapse: collapse;
+            background: white;
+        }
+        th, td {
+            border: 1px solid #d8dee4;
+            padding: 10px;
+            text-align: left;
+            vertical-align: top;
+        }
+        th {
+            background: #eef2f5;
+        }
+        footer {
+            margin-top: 24px;
+            text-align: center;
+            color: #52606d;
+        }
+        @media (max-width: 640px) {
+            table, thead, tbody, tr, th, td { display: block; }
+            thead { display: none; }
+            tr { border: 1px solid #d8dee4; margin-bottom: 12px; }
+            td { border: 0; border-bottom: 1px solid #edf0f2; }
+        }
+    </style>
+</head>
+<body>
+<main>
+    <h1>Comment Board</h1>
+
+    <section class="panel">
+        <form method="post" action="{{ url_for('index') }}">
+            {% if not author %}
+            <div>
+                <label for="author">Your name</label>
+                <input id="author" name="author" type="text" maxlength="100" required>
+            </div>
+            {% else %}
+            <p>Posting as <strong>{{ author }}</strong></p>
+            {% endif %}
+
+            <div>
+                <label for="comment">Comment</label>
+                <textarea id="comment" name="comment" maxlength="1000" required placeholder="Share a comment with hashtags such as #NBA or #Heat"></textarea>
+            </div>
+
+            {% if error %}<p class="error">{{ error }}</p>{% endif %}
+            <button type="submit">Post comment</button>
+        </form>
+    </section>
+
+    <section class="panel search-panel">
+        <h2>Search Comments</h2>
+        <form class="search-grid" method="get" action="{{ url_for('search') }}">
+            <div>
+                <label for="search-author">Comment author</label>
+                <input id="search-author" name="search_author" type="text" maxlength="100" placeholder="Any author">
+            </div>
+            <div>
+                <label for="search-items">Words or hashtags</label>
+                <input id="search-items" name="search_items" type="text" maxlength="300" placeholder="NBA #Heat">
+            </div>
+            <button type="submit">Search</button>
+        </form>
+    </section>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Author</th>
+                <th>Date &amp; Time</th>
+                <th>Comment</th>
+                <th>Hashtags</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for comment in comments %}
+            <tr>
+                <td>{{ comment.author }}</td>
+                <td>{{ comment.timestamp }}</td>
+                <td>{{ comment.comment }}</td>
+                <td>{{ comment.hashtags }}</td>
+            </tr>
+            {% else %}
+            <tr><td colspan="4">No comments yet.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <footer>Created by Delia Conrado</footer>
+</main>
+</body>
+</html>
